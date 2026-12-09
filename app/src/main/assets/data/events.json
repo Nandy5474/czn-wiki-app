@@ -427,7 +427,7 @@
     "endDate": "2026-08-18",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 44,
@@ -437,7 +437,7 @@
     "endDate": "2026-08-18",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 45,
@@ -447,7 +447,7 @@
     "endDate": "2026-09-29",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 46,
@@ -457,7 +457,7 @@
     "endDate": "2026-09-29",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 47,
@@ -468,7 +468,7 @@
     "startDate": "",
     "endDate": "2026-10-21",
     "type": "赛季活动",
-    "status": "current",
+    "status": "ended",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global"
   },
@@ -481,7 +481,7 @@
     "startDate": "2026-10-07",
     "endDate": "2026-10-23",
     "type": "社区活动",
-    "status": "current",
+    "status": "ended",
     "url": "https://czn.gg/event-anikas-bomb-detection-operation-event/",
     "server": "Global"
   },
@@ -494,7 +494,7 @@
     "startDate": "2026-10-10",
     "endDate": "2026-11-09",
     "type": "兑换码",
-    "status": "current",
+    "status": "ended",
     "url": "https://czn.gg/1st-anni-nightmare-carnival-showcase-coupon/",
     "server": "Global"
   },
@@ -507,7 +507,7 @@
     "startDate": "2026-10-16",
     "endDate": "2026-11-10",
     "type": "官方活动",
-    "status": "current",
+    "status": "ended",
     "url": "https://www.taptap.cn/moment/860186060884281570",
     "server": "Global"
   },
@@ -520,7 +520,7 @@
     "startDate": "2026-10-17",
     "endDate": "2026-10-22",
     "type": "签到活动",
-    "status": "current",
+    "status": "ended",
     "url": "https://czn.gg/1st-anniversary-nightmare-carnival-event-calendar-revealed/",
     "server": "Global"
   },
@@ -533,7 +533,7 @@
     "startDate": "2026-10-21",
     "endDate": "",
     "type": "赛季活动",
-    "status": "future",
+    "status": "active",
     "url": "https://www.gamekee.com/czn/724719.html",
     "server": "Global"
   },
@@ -546,8 +546,125 @@
     "startDate": "2026-10-22",
     "endDate": "2026-12-23",
     "type": "周年庆活动",
-    "status": "future",
+    "status": "current",
     "url": "https://czn.gg/1st-anniversary-nightmare-carnival-event-calendar-revealed/",
+    "server": "Global"
+  },
+  {
+    "id": 54,
+    "name": "第五赛季 第3章「A Winter's Day Beyond Longing」",
+    "title": "Galactic Disaster Season 5 Chapter 3",
+    "description": "第五赛季【雪上凝结的约定】第 3 章开放，新增剧情 [A Winter's Day Beyond Longing]，解锁条件为通关第五赛季第 2 章第 11 话「Return」。Captain Level 35 可参与。",
+    "content": "第五赛季【雪上凝结的约定】第 3 章开放，新增剧情 [A Winter's Day Beyond Longing]，解锁条件为通关第五赛季第 2 章第 11 话「Return」。Captain Level 35 可参与。｜开始：2026-12-02 维护后；结束：2026-12-23 维护前",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "type": "赛季主线",
+    "status": "current",
+    "url": "https://czn.gg/12-02wed-update-notice/",
+    "server": "Global"
+  },
+  {
+    "id": 55,
+    "name": "第五赛季【雪上凝结的约定】",
+    "title": "Galactic Disaster Season 5",
+    "description": "GameKee 国际服活动页显示该赛季「进行中」，距结束 13 天（以 2026-12-08 计）；赛季于 2026-10-21 维护后开启，随 12-23 版本结束。",
+    "content": "GameKee 国际服活动页显示该赛季「进行中」，距结束 13 天（以 2026-12-08 计）；赛季于 2026-10-21 维护后开启，随 12-23 版本结束。｜开始：2026-10-21 维护后；结束：2026-12-23 维护前（推算）；结束时间为推算值",
+    "startDate": "2026-10-21",
+    "endDate": "2026-12-23",
+    "type": "赛季",
+    "status": "current",
+    "url": "https://www.gamekee.com/czn/huodong/104",
+    "server": "Global"
+  },
+  {
+    "id": 56,
+    "name": "活动「A Spring Day Beyond Longing」",
+    "title": "Event: A Spring Day Beyond Longing",
+    "description": "活动故事时间线位于第五赛季第 3 章第 14 话「帝国」之后，奖励含活动专属贴纸「与达莉安重逢」。",
+    "content": "活动故事时间线位于第五赛季第 3 章第 14 话「帝国」之后，奖励含活动专属贴纸「与达莉安重逢」。｜开始：2026-12-02 维护后；结束：2026-12-23 维护前",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "type": "限时活动",
+    "status": "current",
+    "url": "https://czn.gg/12-02wed-update-notice/",
+    "server": "Global"
+  },
+  {
+    "id": 57,
+    "name": "活动「Emergency Rescue Protocol」",
+    "title": "Event: Emergency Rescue Protocol",
+    "description": "每日 18:00 UTC 重置签到，累计签到 7 次可获得 Rescue Anchors ×10。",
+    "content": "每日 18:00 UTC 重置签到，累计签到 7 次可获得 Rescue Anchors ×10。｜开始：2026-12-02 维护后；结束：2026-12-22 18:00 UTC",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-22",
+    "type": "签到活动",
+    "status": "current",
+    "url": "https://czn.gg/12-02wed-update-notice/",
+    "server": "Global"
+  },
+  {
+    "id": 58,
+    "name": "虚拟战术模拟【达莉安】",
+    "title": "Virtual Tactical Simulation [Dahlia]",
+    "description": "达莉安 UP 期间可使用固定 Save Data 体验该主战员。",
+    "content": "达莉安 UP 期间可使用固定 Save Data 体验该主战员。｜开始：2026-12-02 维护后；结束：2026-12-23 维护前",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "type": "试用活动",
+    "status": "current",
+    "url": "https://czn.gg/12-02wed-update-notice/",
+    "server": "Global"
+  },
+  {
+    "id": 59,
+    "name": "活动「Dahlia's Great Escape from Nagging!」",
+    "title": "Event: Dahlia's Great Escape from Nagging!",
+    "description": "为达莉安补全对艾德琳的台词并在公告评论区留言（格式：台词 / UID）。奖励：100,000 Units + 高级战斗记忆 ×10 + 特级战斗记忆 ×5。",
+    "content": "为达莉安补全对艾德琳的台词并在公告评论区留言（格式：台词 / UID）。奖励：100,000 Units + 高级战斗记忆 ×10 + 特级战斗记忆 ×5。｜开始：2026-12-02；结束：2026-12-20 14:59 UTC",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-20",
+    "type": "社区活动",
+    "status": "current",
+    "url": "https://czn.gg/event-dahlias-great-escape-from-nagging-event/",
+    "server": "Global"
+  },
+  {
+    "id": 60,
+    "name": "大裂隙（The Great Rift）后半",
+    "title": "The Great Rift Second Half",
+    "description": "大裂隙后半段开放，为深渊/终局挑战内容。",
+    "content": "大裂隙后半段开放，为深渊/终局挑战内容。｜开始：2026-12-02 维护后；结束：2026-12-23 维护前",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "type": "常驻玩法",
+    "status": "current",
+    "url": "https://czn.gg/12-02wed-update-notice/",
+    "server": "Global"
+  },
+  {
+    "id": 61,
+    "name": "补给商店 第三次开放",
+    "title": "Supply Store 3rd Open",
+    "description": "使用混沌「Celestial Bulwark」产出的「Relic of a Frozen Civilization」兑换。",
+    "content": "使用混沌「Celestial Bulwark」产出的「Relic of a Frozen Civilization」兑换。｜开始：2026-12-02 维护后；结束：2026-12-23 维护前",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "type": "商店",
+    "status": "current",
+    "url": "https://czn.gg/12-02wed-update-notice/",
+    "server": "Global"
+  },
+  {
+    "id": 62,
+    "name": "环境变量 第二阶段（隐藏 Boss 瓦尔塔露特）",
+    "title": "Environment Variables Phase 2 - Waltraute",
+    "description": "第五赛季环境变量第二阶段扩展，开放隐藏 Boss「Waltraute」。",
+    "content": "第五赛季环境变量第二阶段扩展，开放隐藏 Boss「Waltraute」。｜开始：2026-12-02 维护后；结束：2026-12-23 维护前",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "type": "挑战玩法",
+    "status": "current",
+    "url": "https://czn.gg/12-02wed-update-notice/",
     "server": "Global"
   }
 ]

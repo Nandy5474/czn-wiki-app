@@ -15,7 +15,7 @@ import com.google.gson.reflect.TypeToken
         UserCollectionEntity::class, EventEntity::class, BannerEntity::class,
         TeamEntity::class, PartnerEntity::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -46,17 +46,35 @@ abstract class AppDatabase : RoomDatabase() {
         }
 
         // v6 -> v7：仅新增列，不破坏现有表
+        // 注意：v3.0.3 曾漏掉 events.status 导致启动崩溃（Migration didn't properly handle: events），v3.0.4 补上
         val MIGRATION_6_7 = object : Migration(6, 7) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE `user_collection` ADD COLUMN `favorite` INTEGER NOT NULL DEFAULT 0")
                 db.execSQL("ALTER TABLE `banners` ADD COLUMN `status` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `status` TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        // v7 -> v8：兜底修复已处于 v7 的库（v3.0.3 迁移执行后崩溃残留），幂等补 events.status
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                val hasStatus = db.query("PRAGMA table_info(`events`)").use { cursor ->
+                    var found = false
+                    while (cursor.moveToNext()) {
+                        if (cursor.getString(1) == "status") { found = true; break }
+                    }
+                    found
+                }
+                if (!hasStatus) {
+                    db.execSQL("ALTER TABLE `events` ADD COLUMN `status` TEXT NOT NULL DEFAULT ''")
+                }
             }
         }
 
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(context, AppDatabase::class.java, "czn_wiki.db")
-                    .addMigrations(MIGRATION_5_6, MIGRATION_6_7)
+                    .addMigrations(MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
                     .fallbackToDestructiveMigration()
                     .build()
                     .also { INSTANCE = it }

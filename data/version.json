@@ -1,7 +1,7 @@
 {
-  "version": "3.0.4",
+  "version": "3.0.5",
   "version_code": 1002,
-  "versionName": "3.0.4",
+  "versionName": "3.0.5",
   "characters_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/characters.json",
   "cards_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/cards.json",
   "self_awareness_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/self_awareness.json",
@@ -10,5 +10,5 @@
   "banners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/banners.json",
   "partners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/partners.json",
   "update_date": "2026-12-09",
-  "changelog": "OTA v1002: 数据源切换至 jsDelivr CDN（raw.githubusercontent.com 国内不可达，导致 OTA 静默失败），六个数据表 URL 全部改走 cdn.jsdelivr.net；数据内容沿用 2026-12 国际服 1001 版。已装 3.0.4(1001) 的设备将因 1002>1001 重新拉取数据。APK 版本保持 3.0.4 不变。"
+  "changelog": "v3.0.5 OTA 根治：①多源兜底（raw → jsDelivr → ghproxy）②六表全部成功才推进数据版本，失败保留旧版本可重试 ③静默检查失败 10 分钟后重试，不再静默卡死 ④修复「恢复内置数据」把 OTA 版本号写回旧值的缺陷 ⑤数据管理页分列内嵌/OTA 版本并支持强制检查更新 ⑥艾德琳伙伴图切换 czn.gg 直连源"
 }

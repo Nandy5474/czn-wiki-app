@@ -48,11 +48,21 @@ class RemoteUpdateManager(
         private const val BASE_RETRY_DELAY_MS = 2_000L   // 2s base
         private const val MAX_RETRY_DELAY_MS = 30_000L   // 30s cap
 
-        // Silent check interval: only perform silent check once per hour
+        // 静默检查间隔：成功（含"已是最新"）后 1 小时内不再检查
         private const val SILENT_CHECK_INTERVAL_MS = 3_600_000L
+        // 静默检查明确失败后的重试间隔：10 分钟（不再锁死一小时）
+        private const val SILENT_RETRY_INTERVAL_MS = 600_000L
+        // 上次静默检查的结论是否成功（决定用哪个间隔）
+        private const val KEY_LAST_SILENT_OK = "last_silent_ok"
 
-        // Base URL for remote data repo
+        // Base URL for remote data repo (主源：GitHub raw)
         private const val BASE_URL = "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/"
+        // 镜像源：jsDelivr CDN（@main 固定分支，国内可达性好）
+        private const val MIRROR_CDN_BASE = "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/"
+        // 镜像源：ghproxy 反代（raw 的 HTTP 转发）
+        private const val MIRROR_GHPROXY_BASE = "https://ghproxy.net/https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/"
+        // 镜像源：gh-proxy 反代（备用）
+        private const val MIRROR_GHPROXY2_BASE = "https://gh-proxy.com/https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/"
         private const val VERSION_URL = "${BASE_URL}version.json"
         private const val CHARACTERS_URL = "${BASE_URL}characters.json"
         private const val CARDS_URL = "${BASE_URL}cards.json"
@@ -74,7 +84,7 @@ class RemoteUpdateManager(
 
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     private val client = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
+        .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .build()
     private val gson = Gson()
@@ -159,20 +169,30 @@ class RemoteUpdateManager(
     fun startSilentBackgroundCheck() {
         scope.launch {
             val lastCheck = prefs.getLong(KEY_LAST_SILENT_CHECK, 0L)
+            val lastOk = prefs.getBoolean(KEY_LAST_SILENT_OK, true)
+            // 上一次成功 → 1 小时；上一次失败 → 10 分钟（允许较快重试）
+            val interval = if (lastOk) SILENT_CHECK_INTERVAL_MS else SILENT_RETRY_INTERVAL_MS
             val now = System.currentTimeMillis()
-            if (now - lastCheck < SILENT_CHECK_INTERVAL_MS) {
-                Log.d(TAG, "Silent check skipped: last check was ${(now - lastCheck) / 1000}s ago")
+            if (lastCheck > 0L && now - lastCheck < interval) {
+                Log.d(TAG, "Silent check skipped: last check was ${(now - lastCheck) / 1000}s ago, interval=${interval / 1000}s")
                 return@launch
             }
 
-            prefs.edit().putLong(KEY_LAST_SILENT_CHECK, now).apply()
             Log.i(TAG, "Starting silent background update check...")
 
             val result = checkForUpdateWithRetry(onStatus = { /* silent — no UI callback */ })
+
+            // 关键修复：时间戳只在拿到明确结论后写入，
+            // 避免"发起检查即写时间戳 → 失败后 1 小时内不再重试"的静默卡死
+            prefs.edit()
+                .putLong(KEY_LAST_SILENT_CHECK, System.currentTimeMillis())
+                .putBoolean(KEY_LAST_SILENT_OK, result.success)
+                .apply()
+
             if (result.success) {
                 Log.i(TAG, "Silent check done: ${result.message}")
             } else {
-                Log.w(TAG, "Silent check failed after retries: ${result.message}")
+                Log.w(TAG, "Silent check failed (will retry in ${SILENT_RETRY_INTERVAL_MS / 60_000}min): ${result.message}")
             }
         }
     }
@@ -221,8 +241,10 @@ class RemoteUpdateManager(
     suspend fun checkForUpdate(onStatus: (UpdateStatus) -> Unit = {}): UpdateResult = withContext(Dispatchers.IO) {
         try {
             onStatus(UpdateStatus.Checking)
-            val versionJson = fetchUrl(VERSION_URL) ?: return@withContext UpdateResult(
-                false, "无法连接到更新服务器"
+            // 多源兜底：raw → jsDelivr → ghproxy → gh-proxy，全部失败才报错
+            val versionJson = fetchWithFallback(VERSION_URL) ?: return@withContext UpdateResult(
+                false, "无法连接到更新服务器（已尝试 GitHub raw / jsDelivr / ghproxy 全部失败，请检查网络后重试）",
+                version = getLocalVersion()
             )
 
             val remoteVersion: RemoteVersion = gson.fromJson(versionJson, RemoteVersion::class.java)
@@ -242,7 +264,7 @@ class RemoteUpdateManager(
                 Log.i(TAG, "Saved $savedCount user collection entries before remote update")
             }
 
-            // Build download list
+            // Build download list（六表：任一失败则本轮不推进版本号）
             data class DownloadTask(val label: String, val url: String)
             val tasks = listOf(
                 DownloadTask("角色数据", remoteVersion.characters_url),
@@ -253,9 +275,8 @@ class RemoteUpdateManager(
                 DownloadTask("伙伴数据", remoteVersion.partners_url)
             )
             val totalFiles = tasks.size
-            var filesDone = 0
+            val failures = mutableListOf<String>()
 
-            // Download and import new data
             var charsUpdated = 0
             var cardsUpdated = 0
             var saUpdated = 0
@@ -263,131 +284,80 @@ class RemoteUpdateManager(
             var bannersUpdated = 0
             var partnersUpdated = 0
 
-            // Download characters
-            try {
-                onStatus(UpdateStatus.Downloading("角色数据"))
-                val charsJson = fetchUrlWithProgress(
-                    remoteVersion.characters_url,
-                    onStatus, "角色数据", 0, totalFiles
-                )
-                filesDone++
-                if (charsJson != null) {
-                    val chars: List<CharacterEntity> = parseCharacters(charsJson, gson)
-                    if (chars.isNotEmpty()) {
-                        database.characterDao().insertAll(chars)
-                        charsUpdated = chars.size
-                    } else {
-                        Log.w(TAG, "Remote characters.json parsed to empty list, skipped import")
+            for ((index, task) in tasks.withIndex()) {
+                onStatus(UpdateStatus.Downloading(task.label))
+                val json = downloadTableWithFallback(task.url, onStatus, task.label, index, totalFiles)
+                if (json.isNullOrBlank()) {
+                    failures.add("${task.label}(全部数据源不可达)")
+                    Log.w(TAG, "All mirrors failed for ${task.label}")
+                    continue
+                }
+                try {
+                    when (index) {
+                        0 -> {
+                            val chars: List<CharacterEntity> = parseCharacters(json, gson)
+                            if (chars.isEmpty()) failures.add("角色数据(解析为空)")
+                            else {
+                                database.characterDao().insertAll(chars)
+                                charsUpdated = chars.size
+                            }
+                        }
+                        1 -> {
+                            val cards: List<CardEntity> = gson.fromJson(
+                                json, object : TypeToken<List<CardEntity>>() {}.type
+                            )
+                            if (cards.isEmpty()) failures.add("卡牌数据(解析为空)")
+                            else {
+                                database.cardDao().insertAll(cards)
+                                cardsUpdated = cards.size
+                            }
+                        }
+                        2 -> {
+                            val saList: List<SelfAwarenessEntity> = gson.fromJson(
+                                json, object : TypeToken<List<SelfAwarenessEntity>>() {}.type
+                            )
+                            if (saList.isEmpty()) failures.add("命座数据(解析为空)")
+                            else {
+                                database.selfAwarenessDao().insertAll(saList)
+                                saUpdated = saList.size
+                            }
+                        }
+                        3 -> {
+                            val events: List<EventEntity> = gson.fromJson(
+                                json, object : TypeToken<List<EventEntity>>() {}.type
+                            )
+                            if (events.isEmpty()) failures.add("活动数据(解析为空)")
+                            else {
+                                database.eventDao().insertAll(events)
+                                eventsUpdated = events.size
+                            }
+                        }
+                        4 -> {
+                            val banners: List<BannerEntity> = gson.fromJson(
+                                json, object : TypeToken<List<BannerEntity>>() {}.type
+                            )
+                            if (banners.isEmpty()) failures.add("卡池数据(解析为空)")
+                            else {
+                                database.bannerDao().insertAll(banners)
+                                bannersUpdated = banners.size
+                            }
+                        }
+                        else -> {
+                            val partners: List<PartnerEntity> = parsePartners(json, gson)
+                            if (partners.isEmpty()) failures.add("伙伴数据(解析为空)")
+                            else {
+                                database.partnerDao().insertAll(partners)
+                                partnersUpdated = partners.size
+                            }
+                        }
                     }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed to import ${task.label}", e)
+                    failures.add("${task.label}(入库失败: ${e.message})")
                 }
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed to update characters", e)
-                filesDone++
             }
 
-            // Download cards
-            try {
-                onStatus(UpdateStatus.Downloading("卡牌数据"))
-                val cardsJson = fetchUrlWithProgress(
-                    remoteVersion.cards_url,
-                    onStatus, "卡牌数据", 1, totalFiles
-                )
-                filesDone++
-                if (cardsJson != null) {
-                    val cards: List<CardEntity> = gson.fromJson(
-                        cardsJson, object : TypeToken<List<CardEntity>>() {}.type
-                    )
-                    database.cardDao().insertAll(cards)
-                    cardsUpdated = cards.size
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed to update cards", e)
-                filesDone++
-            }
-
-            // Download self-awareness
-            try {
-                onStatus(UpdateStatus.Downloading("命座数据"))
-                val saJson = fetchUrlWithProgress(
-                    remoteVersion.self_awareness_url,
-                    onStatus, "命座数据", 2, totalFiles
-                )
-                filesDone++
-                if (saJson != null) {
-                    val saList: List<SelfAwarenessEntity> = gson.fromJson(
-                        saJson, object : TypeToken<List<SelfAwarenessEntity>>() {}.type
-                    )
-                    database.selfAwarenessDao().insertAll(saList)
-                    saUpdated = saList.size
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed to update self-awareness", e)
-                filesDone++
-            }
-
-            // Download events
-            try {
-                onStatus(UpdateStatus.Downloading("活动数据"))
-                val eventsJson = fetchUrlWithProgress(
-                    remoteVersion.events_url,
-                    onStatus, "活动数据", 3, totalFiles
-                )
-                filesDone++
-                if (eventsJson != null) {
-                    val events: List<EventEntity> = gson.fromJson(
-                        eventsJson, object : TypeToken<List<EventEntity>>() {}.type
-                    )
-                    database.eventDao().insertAll(events)
-                    eventsUpdated = events.size
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed to update events", e)
-                filesDone++
-            }
-
-            // Download banners
-            try {
-                onStatus(UpdateStatus.Downloading("卡池数据"))
-                val bannersJson = fetchUrlWithProgress(
-                    remoteVersion.banners_url,
-                    onStatus, "卡池数据", 4, totalFiles
-                )
-                filesDone++
-                if (bannersJson != null) {
-                    val banners: List<BannerEntity> = gson.fromJson(
-                        bannersJson, object : TypeToken<List<BannerEntity>>() {}.type
-                    )
-                    database.bannerDao().insertAll(banners)
-                    bannersUpdated = banners.size
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed to update banners", e)
-                filesDone++
-            }
-
-            // Download partners
-            try {
-                onStatus(UpdateStatus.Downloading("伙伴数据"))
-                val partnersJson = fetchUrlWithProgress(
-                    remoteVersion.partners_url,
-                    onStatus, "伙伴数据", 5, totalFiles
-                )
-                filesDone++
-                if (partnersJson != null) {
-                    val partners: List<PartnerEntity> = parsePartners(partnersJson, gson)
-                    if (partners.isNotEmpty()) {
-                        database.partnerDao().insertAll(partners)
-                        partnersUpdated = partners.size
-                    } else {
-                        Log.w(TAG, "Remote partners.json parsed to empty list, skipped import")
-                    }
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed to update partners", e)
-                filesDone++
-            }
-
-            // Notify final progress: all files done (success or fail)
+            // Notify final progress: all files attempted
             onStatus(UpdateStatus.Progress(DownloadProgress(
                 fileLabel = "完成",
                 bytesRead = 0,
@@ -401,8 +371,30 @@ class RemoteUpdateManager(
             // 注意：不再从远程下载 user_collection.json 覆盖用户数据
             localDataMgr.reapplyUserModsAfterRemoteUpdate(database)
 
-            setLocalVersion(remoteVerNum)
             prefs.edit().putLong(KEY_LAST_CHECK, System.currentTimeMillis()).apply()
+
+            // 关键修复：只有六表全部下载并入库成功才推进版本号；
+            // 任一失败 → 保留旧版本号，使下次检查仍会重试（不再"失败也推进导致永久卡死"）
+            if (failures.isNotEmpty()) {
+                Log.w(TAG, "Remote update incomplete (version stays at v$localVersion): ${failures.joinToString("; ")}")
+                return@withContext UpdateResult(
+                    success = false,
+                    message = "数据更新未完成（${failures.size}/$totalFiles 项失败）：${failures.joinToString("；")}。已保留当前版本 v$localVersion，稍后会自动重试",
+                    version = localVersion,
+                    remoteVersion = remoteVersion.version,
+                    charsUpdated = charsUpdated,
+                    cardsUpdated = cardsUpdated,
+                    saUpdated = saUpdated,
+                    userCollUpdated = savedCount,
+                    eventsUpdated = eventsUpdated,
+                    bannersUpdated = bannersUpdated,
+                    partnersUpdated = partnersUpdated,
+                    update_date = remoteVersion.update_date
+                )
+            }
+
+            setLocalVersion(remoteVerNum)
+            Log.i(TAG, "Remote update complete: v$localVersion -> v$remoteVerNum")
 
             UpdateResult(
                 success = true,
@@ -427,15 +419,25 @@ class RemoteUpdateManager(
     /** Force re-import from bundled assets */
     suspend fun resetToBundledData(): UpdateResult = withContext(Dispatchers.IO) {
         try {
-            val localVersion = getLocalVersion()
-            // Reset version to force re-import
+            val previous = getLocalVersion()
+
+            // 修复：内置数据 ≠ 远程最新数据。版本号必须归零，
+            // 否则下次检查会因 remoteVerNum <= localVersion 误判"已是最新"而永不更新
             setLocalVersion(0)
+            prefs.edit()
+                .putLong(KEY_LAST_CHECK, 0L)
+                .putLong(KEY_LAST_SILENT_CHECK, 0L)
+                .putBoolean(KEY_LAST_SILENT_OK, false)
+                .apply()
 
             // Re-import from assets
             seedDatabaseFromAssets(context, database)
-            setLocalVersion(localVersion.coerceAtLeast(1))
 
-            UpdateResult(true, "已重置为内置数据 v$localVersion", localVersion)
+            UpdateResult(
+                true,
+                "已恢复内置数据（原 OTA 版本 v$previous 已置零），请点「强制检查更新」重新拉取远程数据",
+                0
+            )
         } catch (e: Exception) {
             UpdateResult(false, "重置失败: ${e.message}")
         }
@@ -489,6 +491,55 @@ class RemoteUpdateManager(
             Log.w(TAG, "Fetch failed: $url", e)
             null
         }
+    }
+
+    /**
+     * 由任意数据源 URL 推导候选源列表（顺序：主源 → GitHub raw → jsDelivr → ghproxy → gh-proxy）
+     * 镜像只保留仓库 data/ 目录下的同名文件，避免把外部资源错误重写。
+     */
+    private fun candidateUrls(primaryUrl: String): List<String> {
+        val name = primaryUrl.substringBefore('?').trimEnd('/').substringAfterLast('/')
+        if (name.isBlank()) return listOf(primaryUrl)
+        return listOf(
+            primaryUrl,
+            BASE_URL + name,
+            MIRROR_CDN_BASE + name,
+            MIRROR_GHPROXY_BASE + name,
+            MIRROR_GHPROXY2_BASE + name
+        ).distinct()
+    }
+
+    /** 依次尝试候选源，任一成功即返回内容；全部失败返回 null */
+    private fun fetchWithFallback(primaryUrl: String): String? {
+        for (candidate in candidateUrls(primaryUrl)) {
+            val body = fetchUrl(candidate)
+            if (!body.isNullOrBlank()) {
+                if (candidate != primaryUrl) Log.i(TAG, "Fallback source OK: $candidate")
+                return body
+            }
+            Log.w(TAG, "Source failed, trying next: $candidate")
+        }
+        Log.e(TAG, "All sources failed for $primaryUrl")
+        return null
+    }
+
+    /** 单个表的多源下载：任一源成功即返回内容；全部失败返回 null（由调用方记为失败项） */
+    private fun downloadTableWithFallback(
+        primaryUrl: String,
+        onStatus: (UpdateStatus) -> Unit,
+        fileLabel: String,
+        filesDone: Int,
+        totalFiles: Int
+    ): String? {
+        for (candidate in candidateUrls(primaryUrl)) {
+            val body = fetchUrlWithProgress(candidate, onStatus, fileLabel, filesDone, totalFiles)
+            if (!body.isNullOrBlank()) {
+                if (candidate != primaryUrl) Log.i(TAG, "Fallback download OK for $fileLabel: $candidate")
+                return body
+            }
+            Log.w(TAG, "Download source failed for $fileLabel: $candidate")
+        }
+        return null
     }
 
     private fun fetchUrl(url: String): String? {

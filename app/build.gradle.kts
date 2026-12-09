@@ -12,8 +12,8 @@ android {
         applicationId = "com.cznwiki.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 303
-        versionName = "3.0.3"
+        versionCode = 305
+        versionName = "3.0.5"
         vectorDrawables {
             useSupportLibrary = true
         }

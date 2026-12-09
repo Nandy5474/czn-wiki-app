@@ -221,7 +221,7 @@
     "endDate": "2026-08-19",
     "url": "",
     "server": "Global",
-    "status": "current"
+    "status": "history"
   },
   {
     "id": 17,
@@ -231,7 +231,7 @@
     "element": "虚无",
     "className": "心灵术士",
     "type": "复刻",
-    "status": "current",
+    "status": "history",
     "startDate": "2026-08-12",
     "endDate": "2026-09-01",
     "url": "",
@@ -255,7 +255,7 @@
     "endDate": "2026-10-21",
     "url": "https://czn.gg/banners/",
     "server": "Global",
-    "status": "current"
+    "status": "history"
   },
   {
     "id": 19,
@@ -275,7 +275,7 @@
     "endDate": "2026-11-03",
     "url": "https://czn.gg/normal-combatant-rate-up-rescue-amplified-distress-signal-nine/",
     "server": "Global",
-    "status": "current"
+    "status": "history"
   },
   {
     "id": 20,
@@ -294,7 +294,7 @@
     "endDate": "2026-11-03",
     "url": "https://czn.gg/normal-partner-rate-up-rescue-amplified-distress-signal-alcea/",
     "server": "Global",
-    "status": "current"
+    "status": "history"
   },
   {
     "id": 21,
@@ -303,17 +303,93 @@
     "stars": 5,
     "character": "罗斯薇瑟",
     "characters": [
-      "罗斯薇瑟 Rossweisse（★5 赛季限定战斗员）",
-      "席格 Siger（伙伴）"
+      "罗丝薇瑟 Rossweisse（★5 赛季限定战斗员）",
+      "席格 Sig（★5 伙伴）"
     ],
     "element": "",
     "className": "",
-    "content": "S5 首池（10-21 维护后开启）：赛季限定战斗员罗斯薇瑟（凯尔肯的使徒/神之使徒，明暗泄牌机制）+ 伙伴席格救援机率提升；结束日期官方未公布。",
+    "content": "S5 首池（10-21 维护后开启）：赛季限定战斗员罗斯薇瑟（凯尔肯的使徒/神之使徒，明暗泄牌机制）+ 伙伴席格救援机率提升；结束日期官方未公布。｜卡池区间 2026-10-21 维护后 ~ 2026-12-02 维护前；季节限定主战员，UP 结束后不加入常驻战斗员 Rescue 池。｜卡池区间 2026-10-21 维护后 ~ 2026-12-02 维护前；季节限定主战员，UP 结束后不加入常驻战斗员 Rescue 池。",
     "type": "新角色",
     "startDate": "2026-10-21",
-    "endDate": "",
+    "endDate": "2026-12-02",
     "url": "https://www.gamekee.com/czn/724719.html",
     "server": "Global",
-    "status": "future"
+    "status": "history"
+  },
+  {
+    "id": 22,
+    "name": "Amplified Distress Signal: Dahlia",
+    "title": "Amplified Distress Signal: Dahlia",
+    "stars": 5,
+    "character": "达莉安",
+    "characters": [
+      "达莉安（★5）"
+    ],
+    "element": "正义",
+    "className": "猎人",
+    "content": "UP：达莉安（★5）；★5 基础 1%（UP 目标 0.5%），70 抽必得 ★5（50% 为 UP），140 抽必得 UP；卡池区间 2026-12-02 维护后 ~ 2026-12-23 维护前",
+    "type": "新角色",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "url": "https://czn.gg/combatant-rate-up-rescue-amplified-distress-signal-dahlia/",
+    "server": "Global",
+    "status": "current"
+  },
+  {
+    "id": 23,
+    "name": "Amplified Distress Signal: Edelyn",
+    "title": "Amplified Distress Signal: Edelyn",
+    "stars": 5,
+    "character": "艾德琳",
+    "characters": [
+      "艾德琳（★5）"
+    ],
+    "element": "正义",
+    "className": "猎人",
+    "content": "UP：艾德琳（★5）；★5 基础 1%，70 抽必得 ★5，共享 ★5 累计保底；卡池区间 2026-12-02 维护后 ~ 2026-12-23 维护前",
+    "type": "新伙伴",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-23",
+    "url": "https://czn.gg/partner-rate-up-rescue-amplified-distress-signal-edelyn/",
+    "server": "Global",
+    "status": "current"
+  },
+  {
+    "id": 24,
+    "name": "Amplified Distress Signal: Blazebell",
+    "title": "Amplified Distress Signal: Blazebell",
+    "stars": 5,
+    "character": "布蕾兹贝尔",
+    "characters": [
+      "布蕾兹贝尔（★5）"
+    ],
+    "element": "正义",
+    "className": "控制师",
+    "content": "UP：布蕾兹贝尔（★5）；卡池区间 2026-11-11 维护后 ~ 2026-12-02 维护前；2026-12-02 起加入常驻战斗员 Rescue 池。",
+    "type": "新角色",
+    "startDate": "2026-11-11",
+    "endDate": "2026-12-02",
+    "url": "https://czn.gg/banners/",
+    "server": "Global",
+    "status": "history"
+  },
+  {
+    "id": 25,
+    "name": "Amplified Distress Signal: Vivian",
+    "title": "Amplified Distress Signal: Vivian",
+    "stars": 5,
+    "character": "薇薇安",
+    "characters": [
+      "薇薇安（★5）"
+    ],
+    "element": "正义",
+    "className": "控制师",
+    "content": "UP：薇薇安（★5）；卡池区间 2026-11-11 维护后 ~ 2026-12-02 维护前",
+    "type": "新伙伴",
+    "startDate": "2026-11-11",
+    "endDate": "2026-12-02",
+    "url": "https://czn.gg/banners/",
+    "server": "Global",
+    "status": "history"
   }
 ]

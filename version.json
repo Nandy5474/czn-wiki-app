@@ -1,14 +1,14 @@
 {
-  "version": "3.0.3",
-  "version_code": 303,
-  "versionName": "3.0.3",
-  "characters_url": "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/characters.json",
-  "cards_url": "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/cards.json",
-  "self_awareness_url": "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/self_awareness.json",
-  "user_collection_url": "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/user_collection.json",
-  "events_url": "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/events.json",
-  "banners_url": "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/banners.json",
-  "partners_url": "https://raw.githubusercontent.com/Nandy5474/czn-wiki-app/main/data/partners.json",
-  "update_date": "2026-10-20",
-  "changelog": "v3.0.3: 区分拥有与收藏（user_collection新增favorite字段，Room迁移v6→v7），首页T0区块改为收藏角色，修复首页当期活动/卡池为空（status映射），新增伙伴一览入口，版本号303"
+  "version": "3.0.5",
+  "version_code": 1002,
+  "versionName": "3.0.5",
+  "characters_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/characters.json",
+  "cards_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/cards.json",
+  "self_awareness_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/self_awareness.json",
+  "user_collection_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/user_collection.json",
+  "events_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/events.json",
+  "banners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/banners.json",
+  "partners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/partners.json",
+  "update_date": "2026-12-09",
+  "changelog": "v3.0.5 OTA 根治：①多源兜底（raw → jsDelivr → ghproxy）②六表全部成功才推进数据版本，失败保留旧版本可重试 ③静默检查失败 10 分钟后重试，不再静默卡死 ④修复「恢复内置数据」把 OTA 版本号写回旧值的缺陷 ⑤数据管理页分列内嵌/OTA 版本并支持强制检查更新 ⑥艾德琳伙伴图切换 czn.gg 直连源"
 }
