@@ -1055,8 +1055,8 @@
     "egoName": "Frail Dominion of Kyrken",
     "egoDesc": "2 Dominion Shard. For 2 turns, increase Damage Amount of the assigned Combatant's Justice Attack Cards by 50%.",
     "egoCost": 3,
-    "thumbUrl": "https://cdnimg-v2.gamekee.com/wiki2.0/images/w_324/h_324/50388/157597/2026/3/8/72324/2025/9/31/240383.png?eo-img.format=webp&x-image-process=image/format,webp/ignore-error,1",
-    "imageUrl": "https://cdnimg-v2.gamekee.com/wiki2.0/pro/50388/images/w_312/h_164/157597/2026/9/21/67927385mvhrg9f5.png?eo-img.format=webp&x-image-process=image/format,webp/ignore-error,1",
+    "thumbUrl": "https://static.dotgg.gg/czn/partners/30135.webp",
+    "imageUrl": "https://static.dotgg.gg/czn/partners/30135.webp",
     "source": "czn.gg partners API + GameKee 伙伴图鉴 https://www.gamekee.com/czn/tj/hb"
   },
   {
@@ -1075,8 +1075,8 @@
     "egoName": "Freyjaen Fog",
     "egoDesc": "Draw 2. For each Justice card in hand, increase Damage Amount of Attack Cards by 20% for 1 turn (max 5 stacks).",
     "egoCost": 3,
-    "thumbUrl": "https://cdnimg-v2.gamekee.com/wiki2.0/images/w_324/h_324/157597/2026/10/11/48299755mwbt7zwm.png?eo-img.format=webp&x-image-process=image/format,webp/ignore-error,1",
-    "imageUrl": "https://cdnimg-v2.gamekee.com/wiki2.0/pro/50388/images/w_228/h_148/157597/2026/10/11/77895465mwbt7mmy.png?eo-img.format=webp&x-image-process=image/format,webp/ignore-error,1",
+    "thumbUrl": "https://static.dotgg.gg/czn/partners/30137.webp",
+    "imageUrl": "https://static.dotgg.gg/czn/partners/30137.webp",
     "source": "czn.gg partners API + GameKee 伙伴图鉴 https://www.gamekee.com/czn/tj/hb"
   },
   {
