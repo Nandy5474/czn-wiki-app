@@ -427,7 +427,7 @@
     "endDate": "2026-08-18",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 44,
@@ -437,7 +437,7 @@
     "endDate": "2026-08-18",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 45,
@@ -447,7 +447,7 @@
     "endDate": "2026-09-29",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 46,
@@ -457,7 +457,7 @@
     "endDate": "2026-09-29",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global",
-    "status": "active"
+    "status": "ended"
   },
   {
     "id": 47,
@@ -468,7 +468,7 @@
     "startDate": "",
     "endDate": "2026-10-21",
     "type": "赛季活动",
-    "status": "current",
+    "status": "ended",
     "url": "https://www.gamekee.com/czn/huodong/104",
     "server": "Global"
   },
