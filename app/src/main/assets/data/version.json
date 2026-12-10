@@ -1,6 +1,6 @@
 {
   "version": "3.0.6",
-  "version_code": 1005,
+  "version_code": 1006,
   "versionName": "3.0.6",
   "characters_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/characters.json",
   "cards_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/cards.json",
@@ -10,5 +10,5 @@
   "banners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/banners.json",
   "partners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/partners.json",
   "update_date": "2026-12-10",
-  "changelog": "角色图鉴图补充（OTA）：阿拉贝拉、奥尔加、安妮卡、罗丝薇瑟、布蕾兹贝尔、达莉安 6 位角色改用本地高清卡面（data/portraits/char_36~41.png）；图鉴 imageUrl 与首页 standImageUrl 双写更新"
+  "changelog": "图鉴缩略图统一（OTA）：阿拉贝拉、奥尔加、安妮卡、罗丝薇瑟、布蕾兹贝尔、达莉安 6 位角色的 thumbUrl 由第三方外链改为自建卡面 data/portraits/char_36~41.png，图鉴列表与详情页卡面风格一致；1~35 号角色缩略图沿用内置本地卡面 file:///android_asset/data/char_XX.png"
 }

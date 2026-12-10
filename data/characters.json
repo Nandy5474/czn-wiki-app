@@ -856,7 +856,7 @@
     "description": "阿拉贝拉是国际服希露德之后登场的本能属性决斗家。GameKee 评级 T0（卡厄思 T0 / 超空间 T0.5），抽取建议推荐抽，0+1 即可，2 命稳定局内手感，高命提供大量数值。czn.gg 评级 S（#1）。",
     "ability": "",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_36.png",
-    "thumbUrl": "https://static.dotgg.gg/czn/characters/30115.webp",
+    "thumbUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_36.png",
     "nameEn": "Arabella",
     "role": "群攻收割特化主攻手，兼顾对单多段输出；伤害高、泛用性出色，能持续施压并强化团队表现，构筑适配灵活",
     "tier": "T0",
@@ -880,7 +880,7 @@
     "description": "奥尔加是国际服本能属性心灵术士，GameKee 评级 T1（卡厄思 T1 / 超空间 T1），推荐程度可抽。纯赛季角色，围绕龟裂/痛苦/灼热持续伤害计数爆发，灭绝的漩涡依触发数量放大伤害。czn.gg 评级 A。",
     "ability": "",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_37.png",
-    "thumbUrl": "https://static.dotgg.gg/czn/characters/30117.webp",
+    "thumbUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_37.png",
     "nameEn": "Olga",
     "role": "龟裂/痛苦持续伤害流输出，赛季限定角色；单人能力一般，打大龟裂场景可作对策，回血依赖2命",
     "tier": "T1",
@@ -904,7 +904,7 @@
     "description": "安妮卡是国际服秩序属性决斗家，GameKee 评级 T1（卡厄思 T1 / 超空间 T1），推荐程度可抽。天使卡池的赠品角色，效率机制不错：主导卡牌触发时获得行动点，装弹/热身/狂暴触发器构成主导连锁。czn.gg 无评级。",
     "ability": "",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_38.png",
-    "thumbUrl": "https://static.dotgg.gg/czn/characters/1012.webp",
+    "thumbUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_38.png",
     "nameEn": "Anika",
     "role": "主导/效率机制特化主攻手，依赖行动点与主导卡牌联动；仅在特定构筑中可作为主攻手使用",
     "tier": "T1",
@@ -931,7 +931,7 @@
     "baseDef": 0,
     "baseHp": 0,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_39.png",
-    "thumbUrl": "https://static.dotgg.gg/czn/characters/30134.webp",
+    "thumbUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_39.png",
     "egoSkill": "白夜明灭（自我意识技能）：造成 1200% 伤害；下次触发明暗卡牌时，对目标造成相当于本次伤害 30% 的固定伤害。",
     "standImageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/stand/stand_39.png"
   },
@@ -955,7 +955,7 @@
     "baseDef": 0,
     "baseHp": 0,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_40.png",
-    "thumbUrl": "https://static.dotgg.gg/czn/characters/30136.webp",
+    "thumbUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_40.png",
     "egoSkill": "劫火（自我意识技能）：对所有敌人造成 600% 基于防御的伤害并施加融解 1；丢弃手牌中除唯一卡与凝聚卡以外的所有卡牌，生成 4 张蔚蓝火焰。",
     "standImageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/stand/stand_40.png"
   },
@@ -979,7 +979,7 @@
     "baseDef": 0,
     "baseHp": 0,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_41.png",
-    "thumbUrl": "https://czn.gg/wp-content/uploads/sites/93/2026/12/fa29384291c34255ad89f03c139aef76.webp",
+    "thumbUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_41.png",
     "egoSkill": "约定的尽头（自我意识技能，5 费）：造成 500% 伤害；等待 6；依本场战斗中绽放能量卡牌凝聚次数，基本伤害量增加 30%（最多 10 层）。",
     "standImageUrl": ""
   }
