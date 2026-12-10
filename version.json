@@ -1,6 +1,6 @@
 {
   "version": "3.0.6",
-  "version_code": 1003,
+  "version_code": 1005,
   "versionName": "3.0.6",
   "characters_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/characters.json",
   "cards_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/cards.json",
@@ -10,5 +10,5 @@
   "banners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/banners.json",
   "partners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/partners.json",
   "update_date": "2026-12-10",
-  "changelog": "v3.0.6 双套立绘体系：①首页收藏/T0 角色卡改用无背景透明立绘（优先内置 stand 资源，其次 dotgg 透明图），卡片由圆形改为圆角竖版、ContentScale.Fit 保证头脚完整 ②角色图鉴与详情页保持带背景带属性卡面不变 ③characters 表新增 standImageUrl 字段（Room 8→9 幂等迁移）④新增 stand/index.json 立绘索引，避免逐卡 assets IO"
+  "changelog": "角色图鉴图补充（OTA）：阿拉贝拉、奥尔加、安妮卡、罗丝薇瑟、布蕾兹贝尔、达莉安 6 位角色改用本地高清卡面（data/portraits/char_36~41.png）；图鉴 imageUrl 与首页 standImageUrl 双写更新"
 }

@@ -18,7 +18,7 @@
     "imageUrl": "file:///android_asset/data/char_01.png",
     "thumbUrl": "file:///android_asset/data/char_01.png",
     "nameEn": "Hugo",
-    "role": "主C(狩猎)",
+    "role": "主攻手(狩猎)",
     "tier": "T1",
     "egoSkill": "狩猎开始：250%伤害。持续1回合，当其他战斗员使用卡牌时，触发1次狩猎开始攻击（最多3次）。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1043.webp"
@@ -42,7 +42,7 @@
     "imageUrl": "file:///android_asset/data/char_02.png",
     "thumbUrl": "file:///android_asset/data/char_02.png",
     "nameEn": "Heidemarie",
-    "role": "主C(弃牌/极光)",
+    "role": "主攻手(弃牌/极光)",
     "tier": "T1",
     "egoSkill": "剑之乐园：消耗墓地中全部极光剑逐层结算伤害，基础伤害上限2000%，依本次战斗期间已丢弃的卡牌数量伤害量提升+80%(最多20张)，技能结束后回收所有手牌。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/30093.webp"
@@ -66,7 +66,7 @@
     "imageUrl": "file:///android_asset/data/char_03.png",
     "thumbUrl": "file:///android_asset/data/char_03.png",
     "nameEn": "Diana",
-    "role": "主C(弃牌)",
+    "role": "主攻手(弃牌)",
     "tier": "T0",
     "egoSkill": "光辉微笑：生成1张邱比特射击，生成2张心型弹药。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1061.webp"
@@ -138,7 +138,7 @@
     "imageUrl": "file:///android_asset/data/char_06.png",
     "thumbUrl": "file:///android_asset/data/char_06.png",
     "nameEn": "Nine",
-    "role": "副C(追击)",
+    "role": "副攻手(追击)",
     "tier": "T2",
     "egoSkill": "反射:零：对全体敌人造成基于防御的伤害250%，2张费用最高的卡牌的费用之和每有1，即可使本技能伤害量+50%，消耗这些卡牌。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/30047.webp"
@@ -186,7 +186,7 @@
     "imageUrl": "file:///android_asset/data/char_08.png",
     "thumbUrl": "file:///android_asset/data/char_08.png",
     "nameEn": "Sereniel",
-    "role": "主C(单点)",
+    "role": "主攻手(单点)",
     "tier": "T2",
     "egoSkill": "守护天使：300%护盾，获得2层伤害减免持续1回合。[EP4]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/30075.webp"
@@ -234,7 +234,7 @@
     "imageUrl": "file:///android_asset/data/char_10.png",
     "thumbUrl": "file:///android_asset/data/char_10.png",
     "nameEn": "Yuki",
-    "role": "副C/坦克",
+    "role": "副攻手/坦克",
     "tier": "T1",
     "egoSkill": "天际斩击：全体敌人造成300%伤害，手牌中所有攻击卡牌移动至牌堆顶部，每移动1张伤害量+50%。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1057.webp"
@@ -282,7 +282,7 @@
     "imageUrl": "file:///android_asset/data/char_12.png",
     "thumbUrl": "file:///android_asset/data/char_12.png",
     "nameEn": "Rin",
-    "role": "主C(爆发)",
+    "role": "主攻手(爆发)",
     "tier": "T2",
     "egoSkill": "暗雾秘剑·灭：200% x 2伤害，获得1层暗雾剑术。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1018.webp"
@@ -306,9 +306,9 @@
     "imageUrl": "file:///android_asset/data/char_13.png",
     "thumbUrl": "file:///android_asset/data/char_13.png",
     "nameEn": "Veronica",
-    "role": "副C/辅助",
+    "role": "副攻手/辅助",
     "tier": "T0",
-    "egoSkill": "卡牌大师：抽3张卡牌。若队伍中有Rachel，额外抽2张。[EP4]",
+    "egoSkill": "卡牌大师：抽3张卡牌。若队伍中有蕾切尔，额外抽2张。[EP4]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1033.webp"
   },
   {
@@ -378,7 +378,7 @@
     "imageUrl": "file:///android_asset/data/char_16.png",
     "thumbUrl": "file:///android_asset/data/char_16.png",
     "nameEn": "Mei Lin",
-    "role": "主C(连击)",
+    "role": "主攻手(连击)",
     "tier": "T1",
     "egoSkill": "龙之怒：200% x 4伤害。[EP6]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1027.webp"
@@ -426,9 +426,9 @@
     "imageUrl": "file:///android_asset/data/char_18.png",
     "thumbUrl": "file:///android_asset/data/char_18.png",
     "nameEn": "Renoa",
-    "role": "副C(标记)",
+    "role": "副攻手(标记)",
     "tier": "T2",
-    "egoSkill": "Renoa的舞台：选择手牌中1张卡牌消灭。每回合开始时，抽1张同名卡牌。在接下来的回合开始时，每当抽到该卡牌时，全体友军伤害+5%持续1回合。最多18层。[EP7]",
+    "egoSkill": "蕾诺娅的舞台：选择手牌中1张卡牌消灭。每回合开始时，抽1张同名卡牌。在接下来的回合开始时，每当抽到该卡牌时，全体友军伤害+5%持续1回合。最多18层。[EP7]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1041.webp"
   },
   {
@@ -476,7 +476,7 @@
     "nameEn": "Nia",
     "role": "辅助(控制)",
     "tier": "T2",
-    "egoSkill": "ROCK AND ROLL：对所有敌人造成200%伤害，分贝3，丢弃所有抽取卡牌。[EP5]",
+    "egoSkill": "摇滚狂欢：对所有敌人造成200%伤害，分贝3，丢弃所有抽取卡牌。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1003.webp"
   },
   {
@@ -498,7 +498,7 @@
     "imageUrl": "file:///android_asset/data/char_21.png",
     "thumbUrl": "file:///android_asset/data/char_21.png",
     "nameEn": "Lucas",
-    "role": "副C(狩猎)",
+    "role": "副攻手(狩猎)",
     "tier": "T3",
     "egoSkill": "全弹发射：抽2张卡，对全体敌人造成250%伤害。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1021.webp"
@@ -572,7 +572,7 @@
     "nameEn": "Rei",
     "role": "控制师(基础)",
     "tier": "T3",
-    "egoSkill": "终极暗影：300%伤害，获得1 AP。[EP4]",
+    "egoSkill": "终极暗影：300%伤害，获得1 行动点。[EP4]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1056.webp"
   },
   {
@@ -596,7 +596,7 @@
     "nameEn": "Mika",
     "role": "控制师(基础)",
     "tier": "T3",
-    "egoSkill": "涌泉：治疗150%，+1 AP，获得1层波。[EP6]",
+    "egoSkill": "涌泉：治疗150%，+1 行动点，获得1层波。[EP6]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1039.webp"
   },
   {
@@ -620,7 +620,7 @@
     "nameEn": "Adelheid",
     "role": "先锋(速攻)",
     "tier": "T1",
-    "egoSkill": "快乐结局：获得300%护盾，依持有的护盾获得固定治愈(不超过最大HP的30%)。[EP5]",
+    "egoSkill": "快乐结局：获得300%护盾，依持有的护盾获得固定治愈(不超过最大生命的30%)。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1055.webp"
   },
   {
@@ -738,7 +738,7 @@
     "imageUrl": "file:///android_asset/data/char_31.png",
     "thumbUrl": "file:///android_asset/data/char_31.png",
     "nameEn": "Luke",
-    "role": "主C(群体/虚弱)",
+    "role": "主攻手(群体/虚弱)",
     "tier": "T1",
     "egoSkill": "满月斩：对全体敌人造成200%伤害，施加1层虚弱。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1004.webp"
@@ -762,7 +762,7 @@
     "imageUrl": "file:///android_asset/data/char_32.png",
     "thumbUrl": "file:///android_asset/data/char_32.png",
     "nameEn": "Kayron",
-    "role": "主C(爆发型)",
+    "role": "主攻手(爆发型)",
     "tier": "T1",
     "egoSkill": "魔涌：250%伤害，获得2层士气持续1回合。[EP4]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1064.webp"
@@ -786,9 +786,9 @@
     "imageUrl": "file:///android_asset/data/char_33.png",
     "thumbUrl": "file:///android_asset/data/char_33.png",
     "nameEn": "Fei",
-    "role": "主C(全能型)",
+    "role": "主攻手(全能型)",
     "tier": "T0",
-    "egoSkill": "Heavenscleaver: Gain 8 Descent. For 2 turns, at start of turn, gain 8 Descent. Increase Damage Amount of next Heavensfall by 100%.[EP5]",
+    "egoSkill": "裂天者：获得8层坠落。持续2回合，回合开始时获得8层坠落。下一张「天陨」的伤害量+100%。[EP5]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/30048.webp"
   },
   {
@@ -810,7 +810,7 @@
     "imageUrl": "file:///android_asset/data/char_34.png",
     "thumbUrl": "file:///android_asset/data/char_34.png",
     "nameEn": "Tenebria",
-    "role": "副C(节奏)",
+    "role": "副攻手(节奏)",
     "tier": "T1",
     "egoSkill": "全民偶像：接下来发动7张节奏卡牌时，节奏卡牌的伤害量增加7%；若已发动7次，接下来发动的7张节奏卡牌额外打击1次 [EP7]",
     "standImageUrl": "https://static.dotgg.gg/czn/characters/1069.webp"
@@ -853,15 +853,15 @@
     "baseDef": 45,
     "baseHp": 90,
     "rarity": "SSR",
-    "description": "阿拉贝拉是国际服希露德之后登场的本能属性决斗家（Striker）。GameKee 评级 T0（卡厄思 T0 / 超空间 T0.5），抽取建议推荐抽，0+1 即可，2 命稳定局内手感，高命提供大量数值。czn.gg 评级 S（#1）。",
+    "description": "阿拉贝拉是国际服希露德之后登场的本能属性决斗家。GameKee 评级 T0（卡厄思 T0 / 超空间 T0.5），抽取建议推荐抽，0+1 即可，2 命稳定局内手感，高命提供大量数值。czn.gg 评级 S（#1）。",
     "ability": "",
-    "imageUrl": "https://static.dotgg.gg/czn/characters/30115.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_36.png",
     "thumbUrl": "https://static.dotgg.gg/czn/characters/30115.webp",
     "nameEn": "Arabella",
-    "role": "群攻收割特化主C，兼顾对单多段输出；伤害高、utility 出色，能持续施压并强化团队表现，构筑适配灵活",
+    "role": "群攻收割特化主攻手，兼顾对单多段输出；伤害高、泛用性出色，能持续施压并强化团队表现，构筑适配灵活",
     "tier": "T0",
     "egoSkill": "无意义的结局（自我意识技能）：造成600%的伤害；持续2回合，对目标造成相当于所有怪物受到伤害量30%的固定伤害（每回合不超过阿拉贝拉攻击力的1000%）",
-    "standImageUrl": "https://static.dotgg.gg/czn/characters/30115.webp"
+    "standImageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/stand/stand_36.png"
   },
   {
     "id": 37,
@@ -877,15 +877,15 @@
     "baseDef": 50,
     "baseHp": 85,
     "rarity": "SSR",
-    "description": "奥尔加是国际服本能属性心灵术士（Psionic），GameKee 评级 T1（卡厄思 T1 / 超空间 T1），推荐程度可抽。纯赛季角色，围绕龟裂/痛苦/灼热持续伤害计数爆发，灭绝的漩涡依触发数量放大伤害。czn.gg 评级 A。",
+    "description": "奥尔加是国际服本能属性心灵术士，GameKee 评级 T1（卡厄思 T1 / 超空间 T1），推荐程度可抽。纯赛季角色，围绕龟裂/痛苦/灼热持续伤害计数爆发，灭绝的漩涡依触发数量放大伤害。czn.gg 评级 A。",
     "ability": "",
-    "imageUrl": "https://static.dotgg.gg/czn/characters/30117.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_37.png",
     "thumbUrl": "https://static.dotgg.gg/czn/characters/30117.webp",
     "nameEn": "Olga",
     "role": "龟裂/痛苦持续伤害流输出，赛季限定角色；单人能力一般，打大龟裂场景可作对策，回血依赖2命",
     "tier": "T1",
     "egoSkill": "灭绝的漩涡（自我意识技能）：对所有敌人造成400%的伤害；依本回合触发的龟裂数，基本伤害量+50%，依痛苦数+20%，依灼热数+30%（最多300%）",
-    "standImageUrl": "https://static.dotgg.gg/czn/characters/30117.webp"
+    "standImageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/stand/stand_37.png"
   },
   {
     "id": 38,
@@ -901,15 +901,15 @@
     "baseDef": 42,
     "baseHp": 83,
     "rarity": "SR",
-    "description": "安妮卡是国际服秩序属性决斗家（Striker），GameKee 评级 T1（卡厄思 T1 / 超空间 T1），推荐程度可抽。天使卡池的赠品角色，效率机制不错：主导卡牌触发时获得AP，装弹/热身/狂暴触发器构成主导连锁。czn.gg 无评级。",
+    "description": "安妮卡是国际服秩序属性决斗家，GameKee 评级 T1（卡厄思 T1 / 超空间 T1），推荐程度可抽。天使卡池的赠品角色，效率机制不错：主导卡牌触发时获得行动点，装弹/热身/狂暴触发器构成主导连锁。czn.gg 无评级。",
     "ability": "",
-    "imageUrl": "https://static.dotgg.gg/czn/characters/1012.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_38.png",
     "thumbUrl": "https://static.dotgg.gg/czn/characters/1012.webp",
     "nameEn": "Anika",
-    "role": "主导/效率机制特化主C，依赖AP与主导卡牌联动；仅在特定构筑中可作为主C使用",
+    "role": "主导/效率机制特化主攻手，依赖行动点与主导卡牌联动；仅在特定构筑中可作为主攻手使用",
     "tier": "T1",
     "egoSkill": "水牛冲锋（自我意识技能）：对所有敌人造成250%的伤害，韧性伤害2",
-    "standImageUrl": "https://static.dotgg.gg/czn/characters/1012.webp"
+    "standImageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/stand/stand_38.png"
   },
   {
     "id": 39,
@@ -923,17 +923,17 @@
     "cv": "",
     "race": "",
     "birthday": "",
-    "ability": "以明暗（Equilux）卡牌为核心的正义属性主C；自我意识技能单发高倍率并可对后续明暗卡触发固定伤害追加。",
-    "description": "第五赛季【雪上凝结的约定】首位限定主战员，2026-10-21 维护后实装。GameKee 评级 T0（卡厄思 T0.5 / 超空间 T0，抽取建议必抽）；czn.gg Tier List 评级 SS（Great Rift 中被 100% 顶级玩家携带，1% LB0）。属性正义·决斗家，阵营流浪者。（实装日期 2026-10-21）",
+    "ability": "以明暗卡牌为核心的正义属性主攻手；自我意识技能单发高倍率并可对后续明暗卡触发固定伤害追加。",
+    "description": "第五赛季【雪上凝结的约定】首位限定主战员，2026-10-21 维护后实装。GameKee 评级 T0（卡厄思 T0.5 / 超空间 T0，抽取建议必抽）；czn.gg 梯度榜 评级 SS（大裂隙 中被 100% 顶级玩家携带，1% LB0）。属性正义·决斗家，阵营流浪者。（实装日期 2026-10-21）",
     "tier": "T0",
-    "role": "限定主C/爆发输出",
+    "role": "限定主攻手/爆发输出",
     "baseAtk": 0,
     "baseDef": 0,
     "baseHp": 0,
-    "imageUrl": "https://static.dotgg.gg/czn/characters/30134.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_39.png",
     "thumbUrl": "https://static.dotgg.gg/czn/characters/30134.webp",
     "egoSkill": "白夜明灭（自我意识技能）：造成 1200% 伤害；下次触发明暗卡牌时，对目标造成相当于本次伤害 30% 的固定伤害。",
-    "standImageUrl": "https://static.dotgg.gg/czn/characters/30134.webp"
+    "standImageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/stand/stand_39.png"
   },
   {
     "id": 40,
@@ -947,17 +947,17 @@
     "cv": "",
     "race": "",
     "birthday": "9月12日",
-    "ability": "以防御为伤害基数、蓝色火焰与融解（Melting）持续压制的控制型副C/主C；弃手牌机制换取高额群体伤害。",
-    "description": "2026-11-11 实装，芙蕾雅家族家主，希莱玛阵营；GameKee 评级 T0（卡厄思 T0 / 超空间 T0，抽取建议必抽）；czn.gg 评级 SS（Great Rift 中被 99.8% 顶级玩家携带，39% LB0）。2026-12-02 起加入常驻战斗员 Rescue 池。（实装日期 2026-11-11）",
+    "ability": "以防御为伤害基数、蓝色火焰与融解持续压制的控制型副攻手/主攻手；弃手牌机制换取高额群体伤害。",
+    "description": "2026-11-11 实装，芙蕾雅家族家主，希莱玛阵营；GameKee 评级 T0（卡厄思 T0 / 超空间 T0，抽取建议必抽）；czn.gg 评级 SS（大裂隙 中被 99.8% 顶级玩家携带，39% LB0）。2026-12-02 起加入常驻战斗员 救援池。（实装日期 2026-11-11）",
     "tier": "T0",
-    "role": "群体控制/防御转伤主C",
+    "role": "群体控制/防御转伤主攻手",
     "baseAtk": 0,
     "baseDef": 0,
     "baseHp": 0,
-    "imageUrl": "https://static.dotgg.gg/czn/characters/30136.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_40.png",
     "thumbUrl": "https://static.dotgg.gg/czn/characters/30136.webp",
     "egoSkill": "劫火（自我意识技能）：对所有敌人造成 600% 基于防御的伤害并施加融解 1；丢弃手牌中除唯一卡与凝聚卡以外的所有卡牌，生成 4 张蔚蓝火焰。",
-    "standImageUrl": "https://static.dotgg.gg/czn/characters/30136.webp"
+    "standImageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/stand/stand_40.png"
   },
   {
     "id": 41,
@@ -971,14 +971,14 @@
     "cv": "宫本侑芽",
     "race": "人类",
     "birthday": "12月2日",
-    "ability": "以绽放（Bloom）能量卡牌凝聚层数叠加伤害的猎人型主C；起始卡为绽放射击×2、花瓣护盾，独特卡绽放蓄势。",
-    "description": "2026-12-02 维护后实装（12 月新主战员），异能念动力；GameKee 评级 T0.5（卡厄思 T0.5 / 超空间 T0，抽取建议可抽，强度依赖命座，2 命起步才有顶级强度）。czn.gg 角色 API 尚未收录该词条（API 42 条无 Dahlia），旧 id 暂以 slug 占位，待 API 更新后回填数字 id。（实装日期 2026-12-02）",
+    "ability": "以绽放能量卡牌凝聚层数叠加伤害的猎人型主攻手；起始卡为绽放射击×2、花瓣护盾，独特卡绽放蓄势。",
+    "description": "2026-12-02 维护后实装（12 月新主战员），异能念动力；GameKee 评级 T0.5（卡厄思 T0.5 / 超空间 T0，抽取建议可抽，强度依赖命座，2 命起步才有顶级强度）。czn.gg 角色 接口 尚未收录该词条（接口 42 条无 达莉安），旧 id 暂以 slug 占位，待 接口 更新后回填数字 id。（实装日期 2026-12-02）",
     "tier": "T0.5",
-    "role": "数值型主C（2 命质变）",
+    "role": "数值型主攻手（2 命质变）",
     "baseAtk": 0,
     "baseDef": 0,
     "baseHp": 0,
-    "imageUrl": "https://czn.gg/wp-content/uploads/sites/93/2026/12/fa29384291c34255ad89f03c139aef76.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/portraits/char_41.png",
     "thumbUrl": "https://czn.gg/wp-content/uploads/sites/93/2026/12/fa29384291c34255ad89f03c139aef76.webp",
     "egoSkill": "约定的尽头（自我意识技能，5 费）：造成 500% 伤害；等待 6；依本场战斗中绽放能量卡牌凝聚次数，基本伤害量增加 30%（最多 10 层）。",
     "standImageUrl": ""
