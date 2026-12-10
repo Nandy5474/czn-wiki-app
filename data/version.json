@@ -1,6 +1,6 @@
 {
   "version": "3.0.6",
-  "version_code": 1003,
+  "version_code": 1004,
   "versionName": "3.0.6",
   "characters_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/characters.json",
   "cards_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/cards.json",
@@ -10,5 +10,5 @@
   "banners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/banners.json",
   "partners_url": "https://cdn.jsdelivr.net/gh/Nandy5474/czn-wiki-app@main/data/partners.json",
   "update_date": "2026-12-10",
-  "changelog": "v3.0.6 双套立绘体系：①首页收藏/T0 角色卡改用无背景透明立绘（优先内置 stand 资源，其次 dotgg 透明图），卡片由圆形改为圆角竖版、ContentScale.Fit 保证头脚完整 ②角色图鉴与详情页保持带背景带属性卡面不变 ③characters 表新增 standImageUrl 字段（Room 8→9 幂等迁移）④新增 stand/index.json 立绘索引，避免逐卡 assets IO"
+  "changelog": "数据中文化（OTA）：角色/伙伴技能与自我意识文本、活动标题与说明、卡池名与内容、卡牌名称统一改为中文；枚举与技术字段（raid 枚举、nameEn/slug/stats/URL 等）保留原文供检索与逻辑判断；不新增字段、不改 Room 结构"
 }
