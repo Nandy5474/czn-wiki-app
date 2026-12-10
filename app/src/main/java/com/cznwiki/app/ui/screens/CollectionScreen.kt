@@ -77,7 +77,6 @@ fun CollectionScreen(
                 items(collectionData, key = { it.characterId }) { data ->
                     CollectionCharacterCard(
                         data = data,
-                        onTierChange = { viewModel.updateTier(data.characterId, it) },
                         onConstellationChange = { viewModel.updateConstellation(data.characterId, it) },
                         onPotentialChange = { viewModel.updatePotential(data.characterId, it) },
                         onClick = { onNavigateToDetail(data.characterId) }
@@ -91,7 +90,6 @@ fun CollectionScreen(
 @Composable
 fun CollectionCharacterCard(
     data: CollectionCharacterData,
-    onTierChange: (String) -> Unit,
     onConstellationChange: (Int) -> Unit,
     onPotentialChange: (Int) -> Unit,
     onClick: () -> Unit
@@ -130,16 +128,9 @@ fun CollectionCharacterCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        "${data.element} | ${data.job} | E${data.constellation}",
+                        "${data.element} | ${data.job} | 共鸣${data.constellation}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                    )
-                }
-                val displayTier = data.customTier.ifBlank { data.tier }
-                if (displayTier.isNotBlank()) {
-                    AssistChip(
-                        onClick = { expanded = !expanded },
-                        label = { Text(displayTier) }
                     )
                 }
             }
@@ -149,20 +140,8 @@ fun CollectionCharacterCard(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Text("强度评级", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
-                Spacer(modifier = Modifier.height(4.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("T0", "T1", "T2", "T3", "T4").forEach { t ->
-                        FilterChip(
-                            selected = data.customTier == t,
-                            onClick = { onTierChange(if (data.customTier == t) "" else t) },
-                            label = { Text(t, style = MaterialTheme.typography.labelSmall) }
-                        )
-                    }
-                }
-
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("命座等级: E${data.constellation}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+                Text("共鸣等级: ${data.constellation}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
                 Slider(
                     value = data.constellation.toFloat(),
                     onValueChange = { onConstellationChange(it.toInt()) },

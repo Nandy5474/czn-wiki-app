@@ -185,13 +185,6 @@ fun CharacterGridItem(item: CharacterDisplayItem, onClick: () -> Unit) {
                 maxLines = 1,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            if (item.effectiveTier.isNotBlank()) {
-                Text(
-                    item.effectiveTier,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
         }
     }
 }
@@ -237,12 +230,6 @@ fun CharacterListItem(item: CharacterDisplayItem, onClick: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                     )
                 }
-            }
-            if (item.effectiveTier.isNotBlank()) {
-                AssistChip(
-                    onClick = {},
-                    label = { Text(item.effectiveTier, style = MaterialTheme.typography.labelSmall) }
-                )
             }
         }
     }

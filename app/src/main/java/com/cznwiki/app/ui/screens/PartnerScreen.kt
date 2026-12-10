@@ -99,7 +99,7 @@ fun PartnerCard(partner: PartnerEntity) {
             }
             if (partner.egoName.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
-                Text("自我意识 · ${partner.egoName}${if (partner.egoCost > 0) "（EP ${partner.egoCost}）" else ""}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.tertiary)
+                Text("自我意识 · ${partner.egoName}${if (partner.egoCost > 0) "（消耗 ${partner.egoCost}）" else ""}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.tertiary)
                 if (partner.egoDesc.isNotBlank()) {
                     Text(partner.egoDesc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
                 }

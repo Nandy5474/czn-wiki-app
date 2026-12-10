@@ -231,7 +231,7 @@ fun HomeScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        // === Favorite Characters (replaces T0 recommendation) ===
+        // === 收藏角色 ===
         Text("我的收藏角色", fontWeight = FontWeight.Bold, color = Color.White,
             modifier = Modifier.padding(16.dp, 8.dp, 16.dp, 4.dp))
         if (favoriteChars.isEmpty()) {
@@ -253,7 +253,7 @@ fun HomeScreen(
                 modifier = Modifier.height(170.dp)
             ) {
                 items(favoriteChars) { item ->
-                    T0CharacterCard(name = item.name, role = item.role, imageUrl = item.imageUrl, thumbUrl = item.thumbUrl, standUrl = item.standUrl, tag = "收藏", onClick = { onNavigateToCharacter(item.id) })
+                    FavoriteCharacterCard(name = item.name, role = item.role, imageUrl = item.imageUrl, thumbUrl = item.thumbUrl, standUrl = item.standUrl, tag = "收藏", onClick = { onNavigateToCharacter(item.id) })
                 }
             }
         }
@@ -355,15 +355,15 @@ fun QuickEntryCard(title: String, description: String, onClick: () -> Unit, tint
     }
 }
 
-// === Favorite Character Card (animated gradient ring + AsyncImage) ===
+// === 收藏角色卡片（流光边框 + 立绘） ===
 @Composable
-fun T0CharacterCard(name: String, role: String, imageUrl: String, thumbUrl: String = "", standUrl: String = "", onClick: () -> Unit, tag: String = "T0") {
-    val infiniteTransition = rememberInfiniteTransition(label = "t0brd")
+fun FavoriteCharacterCard(name: String, role: String, imageUrl: String, thumbUrl: String = "", standUrl: String = "", onClick: () -> Unit, tag: String = "推荐") {
+    val infiniteTransition = rememberInfiniteTransition(label = "favBrd")
     val glow by infiniteTransition.animateFloat(0.25f, 0.9f,
         infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse), "glow")
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (isPressed) 0.93f else 1f, spring(0.3f, 20f), label = "t0sc")
+    val scale by animateFloatAsState(if (isPressed) 0.93f else 1f, spring(0.3f, 20f), label = "favSc")
     val primaryColor = MaterialTheme.colorScheme.primary
     // 三级取图：无背景立绘（本地 stand / 远程 standImageUrl）优先，无立绘时才退回带背景 imageUrl / thumbUrl
     val portraitUrl = standUrl.ifBlank { imageUrl.ifBlank { thumbUrl } }

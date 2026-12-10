@@ -243,10 +243,6 @@ fun CharacterDetailScreen(
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text("基本信息", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.height(8.dp))
-                            if (char.tier.isNotBlank()) {
-                                Text("梯度: ${char.tier}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                                Spacer(modifier = Modifier.height(4.dp))
-                            }
                             if (char.role.isNotBlank()) {
                                 Text("定位: ${char.role}", style = MaterialTheme.typography.bodySmall)
                                 Spacer(modifier = Modifier.height(4.dp))
@@ -268,7 +264,7 @@ fun CharacterDetailScreen(
                             }
                             if (char.cv.isNotBlank()) {
                                 Spacer(modifier = Modifier.height(4.dp))
-                                Text("CV: ${char.cv}", style = MaterialTheme.typography.bodySmall)
+                                Text("声优：${char.cv}", style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }
@@ -448,20 +444,9 @@ fun CharacterDetailScreen(
 
                                 if (collectionStatus?.owned == true) {
                                     Spacer(modifier = Modifier.height(12.dp))
-                                    Text("强度评级 (自定义)", style = MaterialTheme.typography.bodyMedium)
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        listOf("T0", "T1", "T2", "T3", "T4").forEach { tier ->
-                                            FilterChip(
-                                                selected = collectionStatus?.customTier == tier,
-                                                onClick = { viewModel.updateCustomTier(if (collectionStatus?.customTier == tier) "" else tier) },
-                                                label = { Text(tier) }
-                                            )
-                                        }
-                                    }
 
                                     Spacer(modifier = Modifier.height(12.dp))
-                                    Text("命座等级: E${collectionStatus?.constellation ?: 0}", style = MaterialTheme.typography.bodyMedium)
+                                    Text("共鸣等级: ${collectionStatus?.constellation ?: 0}", style = MaterialTheme.typography.bodyMedium)
                                     Slider(
                                         value = (collectionStatus?.constellation ?: 0).toFloat(),
                                         onValueChange = { viewModel.updateConstellation(it.toInt()) },
