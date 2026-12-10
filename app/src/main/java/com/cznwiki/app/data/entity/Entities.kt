@@ -51,6 +51,7 @@ fun parseCharacters(json: String, gson: Gson): List<CharacterEntity> {
             baseHp = int("baseHp"),
             imageUrl = str("imageUrl"),
             thumbUrl = str("thumbUrl"),
+            standImageUrl = str("standImageUrl"),
             egoSkill = str("egoSkill")
         )
     }
@@ -79,6 +80,7 @@ data class CharacterEntity(
     val baseHp: Int = 0,
     val imageUrl: String = "",
     val thumbUrl: String = "",
+    val standImageUrl: String = "",
     val egoSkill: String = ""
 )
 

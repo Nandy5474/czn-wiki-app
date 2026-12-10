@@ -24,10 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,7 +53,15 @@ private val Cyan = Color(0xFF00E5FF)
 private val Gold = Color(0xFFFFD700)
 
 // Data wrapper for favorite character items
-private data class FavoriteItem(val id: Int, val name: String, val role: String, val imageUrl: String, val thumbUrl: String)
+private data class FavoriteItem(
+    val id: Int,
+    val name: String,
+    val role: String,
+    val imageUrl: String,
+    val thumbUrl: String,
+    // 首页专用无背景立绘地址（本地 stand 资源 / 远程 standImageUrl），图鉴与详情页不使用
+    val standUrl: String = ""
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,7 +104,14 @@ fun HomeScreen(
                     name = char.name,
                     role = char.role,
                     imageUrl = char.imageUrl,
-                    thumbUrl = char.thumbUrl
+                    thumbUrl = char.thumbUrl,
+                    standUrl = StandArtStore.resolve(
+                        context = context,
+                        characterId = char.id,
+                        standImageUrl = char.standImageUrl,
+                        imageUrl = char.imageUrl,
+                        thumbUrl = char.thumbUrl
+                    )
                 )
             }
             diagState = "渲染成功"
@@ -236,7 +253,7 @@ fun HomeScreen(
                 modifier = Modifier.height(170.dp)
             ) {
                 items(favoriteChars) { item ->
-                    T0CharacterCard(name = item.name, role = item.role, imageUrl = item.imageUrl, thumbUrl = item.thumbUrl, tag = "收藏", onClick = { onNavigateToCharacter(item.id) })
+                    T0CharacterCard(name = item.name, role = item.role, imageUrl = item.imageUrl, thumbUrl = item.thumbUrl, standUrl = item.standUrl, tag = "收藏", onClick = { onNavigateToCharacter(item.id) })
                 }
             }
         }
@@ -340,27 +357,37 @@ fun QuickEntryCard(title: String, description: String, onClick: () -> Unit, tint
 
 // === Favorite Character Card (animated gradient ring + AsyncImage) ===
 @Composable
-fun T0CharacterCard(name: String, role: String, imageUrl: String, thumbUrl: String = "", onClick: () -> Unit, tag: String = "T0") {
+fun T0CharacterCard(name: String, role: String, imageUrl: String, thumbUrl: String = "", standUrl: String = "", onClick: () -> Unit, tag: String = "T0") {
     val infiniteTransition = rememberInfiniteTransition(label = "t0brd")
-    val borderAngle by infiniteTransition.animateFloat(0f, 360f,
-        infiniteRepeatable(tween(3000, easing = LinearEasing), RepeatMode.Restart), "ba")
+    val glow by infiniteTransition.animateFloat(0.25f, 0.9f,
+        infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse), "glow")
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(if (isPressed) 0.93f else 1f, spring(0.3f, 20f), label = "t0sc")
     val primaryColor = MaterialTheme.colorScheme.primary
-    // 优先远程插图 imageUrl；无图时用本地 thumbUrl（file:///android_asset/data/char_XX.png）兜底
-    val portraitUrl = imageUrl.ifBlank { thumbUrl }
+    // 三级取图：无背景立绘（本地 stand / 远程 standImageUrl）优先，无立绘时才退回带背景 imageUrl / thumbUrl
+    val portraitUrl = standUrl.ifBlank { imageUrl.ifBlank { thumbUrl } }
     Card(Modifier.width(130.dp).scale(scale).clickable(interactionSource, null, onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.06f))
     ) {
         Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.size(62.dp), contentAlignment = Alignment.Center) {
+            // 竖版全身立绘：改为圆角矩形边框，避免 CircleShape 裁掉头脚
+            Box(Modifier.size(width = 76.dp, height = 104.dp), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.fillMaxSize()) {
                     val sweep = Brush.sweepGradient(listOf(Cyan, primaryColor, Gold, Cyan))
-                    drawArc(sweep, borderAngle, 360f, false, style = Stroke(width = 3.dp.toPx()))
+                    drawRoundRect(
+                        brush = sweep,
+                        cornerRadius = CornerRadius(14.dp.toPx()),
+                        style = Stroke(width = 2.dp.toPx())
+                    )
+                    drawRoundRect(
+                        color = primaryColor.copy(alpha = glow * 0.35f),
+                        cornerRadius = CornerRadius(14.dp.toPx()),
+                        style = Stroke(width = 5.dp.toPx())
+                    )
                 }
-                Box(Modifier.size(52.dp).clip(CircleShape).background(
+                Box(Modifier.size(width = 72.dp, height = 100.dp).clip(RoundedCornerShape(12.dp)).background(
                     Brush.linearGradient(listOf(primaryColor, MaterialTheme.colorScheme.secondary))),
                     contentAlignment = Alignment.Center) {
                     AsyncImage(
@@ -369,10 +396,11 @@ fun T0CharacterCard(name: String, role: String, imageUrl: String, thumbUrl: Stri
                             .placeholder(R.drawable.placeholder_portrait)
                             .error(R.drawable.placeholder_portrait)
                             .crossfade(true)
-                            .size(52)
+                            .size(216)
                             .build(),
                         contentDescription = name,
-                        modifier = Modifier.size(52.dp).clip(CircleShape)
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp))
                     )
                 }
             }

@@ -15,7 +15,7 @@ import com.google.gson.reflect.TypeToken
         UserCollectionEntity::class, EventEntity::class, BannerEntity::class,
         TeamEntity::class, PartnerEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -71,10 +71,27 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // v8 -> v9：characters 表新增 standImageUrl（角色无背景透明立绘），幂等补列
+        // 首页使用无背景立绘，图鉴/详情页继续使用 imageUrl/thumbUrl 带背景卡面
+        val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                val hasStand = db.query("PRAGMA table_info(`characters`)").use { cursor ->
+                    var found = false
+                    while (cursor.moveToNext()) {
+                        if (cursor.getString(1) == "standImageUrl") { found = true; break }
+                    }
+                    found
+                }
+                if (!hasStand) {
+                    db.execSQL("ALTER TABLE `characters` ADD COLUMN `standImageUrl` TEXT NOT NULL DEFAULT ''")
+                }
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(context, AppDatabase::class.java, "czn_wiki.db")
-                    .addMigrations(MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
+                    .addMigrations(MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
                     .fallbackToDestructiveMigration()
                     .build()
                     .also { INSTANCE = it }
